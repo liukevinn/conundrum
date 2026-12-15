@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #14102a;
+  --color-stone: #231c45;
+  --color-brick: #3a2f6b;
+  --color-torch: #f5c542;
+  --color-mint: #3ee6c8;
+  --color-rose: #ff5c8a;
+  --color-parchment: #f3eefe;
+  --color-ink: #0b0818;
+
+  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --font-body: 'Pixelify Sans', system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-night);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  font-size: 18px;
+  -webkit-font-smoothing: none;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior: none;
+}
+
+/* Subtle pixel-dither texture. */
+.dither {
+  background-image:
+    repeating-conic-gradient(rgb(255 255 255 / 0.025) 0% 25%, transparent 0% 50%),
+    radial-gradient(ellipse at 50% -10%, rgb(245 197 66 / 0.12), transparent 60%);
+  background-size:
+    4px 4px,
+    100% 100%;
+}
+
+/* Hard-edged pixel panel. */
+.pixel-panel {
+  background-color: var(--color-stone);
+  border: 4px solid var(--color-brick);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+
+/* Slow torch flicker on the logo. */
+@keyframes torch {
+  0%, 100% { text-shadow: 0 0 6px rgb(245 197 66 / 0.55), 0 0 18px rgb(245 197 66 / 0.25), 3px 3px 0 var(--color-ink); }
+  23% { text-shadow: 0 0 4px rgb(245 197 66 / 0.4), 0 0 12px rgb(245 197 66 / 0.18), 3px 3px 0 var(--color-ink); }
+  47% { text-shadow: 0 0 8px rgb(245 197 66 / 0.7), 0 0 24px rgb(245 197 66 / 0.32), 3px 3px 0 var(--color-ink); }
+  71% { text-shadow: 0 0 5px rgb(245 197 66 / 0.5), 0 0 16px rgb(245 197 66 / 0.22), 3px 3px 0 var(--color-ink); }
+}
+.torch-glow {
+  animation: torch 3.2s steps(12) infinite;
+}
+
+/* Holo shimmer for high-tier Mind Cards. */
+@keyframes holo {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+.holo {
+  background-image: linear-gradient(115deg, transparent 20%, rgb(62 230 200 / 0.18) 35%, rgb(245 197 66 / 0.22) 45%, rgb(255 92 138 / 0.18) 55%, transparent 70%);
+  background-size: 200% 100%;
+  animation: holo 3s linear infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .torch-glow, .holo, .blink { animation: none; }
+}
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+:focus-visible {
+  outline: 3px dashed var(--color-mint);
+  outline-offset: 3px;
+}
